@@ -4,6 +4,7 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## Not released yet
 
+- New function `stm_construct_reference_state` (folder `stm/stm_reference_state_construction`): metabolic reference state (stationary fluxes, concentrations, equilibrium constants) from incomplete flux and concentration data: projection of the flux data onto stationary fluxes (`project_fluxes`; sign constraints from the data, from given flux directions and from production/consumption of external metabolites), removal of reactions with zero flux (and, optionally, of unused metabolites), and concentrations from the data with the median for missing values (`'median'`), or by thermodynamic parameter balancing (`'thermo-feasible'`, `thermo_pb`). Data can be read and mapped to a model with `mnt_map_state_data` and `mnt_keq_from_kinetic_data` (Metabolic Network Toolbox, current development version). Used for the E. coli models of the IMF toolbox. Test `tests/test_reference_state_construction.m`
 - Help text of `stm_default_options` and `stm_sample_elasticities`: `stm_options.zc`, `stm_options.zv` are the coefficients of a linear target function z = zc'*c + zv'*v. Second-order response coefficients for such targets (`result.control.Rtarget_sc_uu`) are correct for combinations of several variables only with a Metabolic Network Toolbox from November 2026 or later (fixed `compute_modular_response_second`)
 - `README.md`: list of errors in the formulae of the STM article (section "Erratum", "Errors in the article")
 

@@ -12,3 +12,5 @@
 %   stm_metabolite_fluctuations - Control and noise in metabolic networks
 %   stm_mcmc                    - Bayesian (MCMC) posterior sampling based on elasticity sampling
 %   stm-utils                   - General utility functions (statistics, graphics)
+%   stm_reference_state_construction - Reference state from flux and concentration data
+%                                (stm_construct_reference_state)

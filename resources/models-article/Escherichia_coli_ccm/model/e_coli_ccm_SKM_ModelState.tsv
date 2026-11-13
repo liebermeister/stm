@@ -548,7 +548,7 @@ rate of reaction	PPC_R00345	-0.1
 rate of reaction	Overflow	0.57278441							
 rate of reaction	OxAConsumption	0.1							
 									
-!!SBtab TableID='ReactionGibbsFreeEnergy' TableType='Quantity' TableName='Reaction Gibbs free Energy'									
+!!SBtab TableID='ReactionGibbsFreeEnergy' TableType='Quantity' TableName='Reaction Gibbs free Energy' StandardConcentration='1mM'									
 !QuantityType	!Reaction	!Value							
 Gibbs free energy of reaction	PTS_RPTSsy	-48.063707							
 Gibbs free energy of reaction	PGI_R02740	-0.24790896							

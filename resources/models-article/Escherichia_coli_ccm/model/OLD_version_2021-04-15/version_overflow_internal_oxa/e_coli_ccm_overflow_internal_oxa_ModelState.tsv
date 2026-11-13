@@ -155,7 +155,7 @@ PPC_R00345	0.2440294	0.2751116
 Overflow	0.37983356	0.26606452							
 OxAConsumption	0.35586603	0.17973026							
 									
-!!SBtab TableID='Parameter' TableType='Quantity' TableName='Parameter'									
+!!SBtab TableID='Parameter' TableType='Quantity' TableName='Parameter' StandardConcentration='1mM'									
 !QuantityType	!Reaction	!Compound	!Mode	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound			
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy				
 equilibrium constant	PGI_R02740		NaN	dimensionless	R02740				

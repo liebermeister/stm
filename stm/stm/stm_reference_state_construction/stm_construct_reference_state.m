@@ -37,7 +37,7 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %     .c_min_generic (1e-6), .c_max_generic (10)  bounds for metabolites without data
 %     .c_geom_std_error_default (1.5)          geometric standard deviation of the concentration data
 %     .theta_threshold_generic (0.2)           minimal driving force (in units of RT) in flux direction
-%     .theta_threshold_generic_max (10)        maximal driving force
+%     .theta_threshold_generic_max (20)        maximal driving force (in units of RT; until 2026-11-14: 10)
 %     .verbose (0)
 %
 % Outputs
@@ -64,7 +64,7 @@ options_default = struct('concentration_method', 'median', 'v_std', [], ...
                          'ignore_external_concentration_data', 0, ...
                          'c_min_leeway', 0.5, 'c_max_leeway', 2, 'c_min_generic', 1e-6, 'c_max_generic', 10, ...
                          'c_geom_std_error_default', 1.5, 'theta_threshold_generic', 0.2, ...
-                         'theta_threshold_generic_max', 10, 'verbose', 0);
+                         'theta_threshold_generic_max', 20, 'verbose', 0);
 options = join_struct(options_default, options);
 
 [nm, nr] = size(network.N);

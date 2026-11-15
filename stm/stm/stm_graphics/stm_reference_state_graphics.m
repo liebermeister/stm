@@ -8,7 +8,8 @@ function stm_reference_state_graphics(network, stm_options, result, target_react
 % stm_options:       options used for elasticity sampling
 % result:           output of stm_sample_model (or stm_reference_state)
 % target_reaction:  name of target reaction for response coefficients
-%                   (if empty, the production of the external metabolite 'Biomass' is used)
+%                   (default: the first reaction in network.biomass_reactions, if this field exists;
+%                   otherwise the reaction 'Biomass production')
 % es_filenames:     struct with fields 'psfile_dir' and 'psfile_base' (only needed for saving graphics)
 % network_CoHid:    network structure for graphics, possibly with hidden cofactors (optional)
 % network_CoSplit:  network structure for graphics, possibly with split cofactors (optional)
@@ -21,6 +22,9 @@ if isempty(network_CoSplit)
   network_CoSplit = network_CoHid;
 end
 
+if (~exist('target_reaction','var') || isempty(target_reaction)) && isfield(network,'biomass_reactions') && ~isempty(network.biomass_reactions)
+  target_reaction = network.biomass_reactions{1};
+end
 eval(default('target_reaction','''Biomass production''','target_product','''Biomass''')); % 'Maintenance'
 if exist('es_filenames','var')
   eval(default('psfile_dir','es_filenames.psfile_dir'));

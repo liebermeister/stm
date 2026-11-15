@@ -27,6 +27,8 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %     .v_std                      standard deviations of the flux data (default []: none)
 %     .flux_directions_reactions  reaction ids with predefined flux directions (default {})
 %     .flux_directions_signs      their signs (+1 or -1)
+%     .zero_flux_reactions        reaction ids whose flux is fixed at zero (default {}; e.g. uptake reactions
+%                                 of carbon sources not available in a growth condition)
 %     .metabolites_produced       ids of external metabolites with production rate >= 0 (default {})
 %     .metabolites_consumed       ids of external metabolites with production rate <= 0 (default {})
 %     .remove_zero_fluxes         (default 1) remove reactions with zero flux
@@ -39,6 +41,12 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %     .theta_threshold_generic (0.2)           minimal driving force (in units of RT) in flux direction
 %     .theta_threshold_generic_max (20)        maximal driving force (in units of RT; until 2026-11-14: 10)
 %     .verbose (0)
+%
+% Biomass reactions: if the network has the field biomass_reactions (Metabolic Network Toolbox; SBtab
+% attribute BiomassReactionID), these reactions get the constraint v >= 0 in the flux projection (zero
+% flux is allowed). Negative flux data of these reactions are ignored (with a warning); a negative
+% direction in flux_directions_signs gives an error.
+% The field is reduced to the reactions that remain in the network.
 %
 % Outputs
 %   network  network structure (without the removed reactions and metabolites)
@@ -59,6 +67,7 @@ eval(default('options','struct', 'keq', '[]'));
 
 options_default = struct('concentration_method', 'median', 'v_std', [], ...
                          'flux_directions_reactions', {{}}, 'flux_directions_signs', [], ...
+                         'zero_flux_reactions', {{}}, ...
                          'metabolites_produced', {{}}, 'metabolites_consumed', {{}}, ...
                          'remove_zero_fluxes', 1, 'remove_unused_metabolites', 0, ...
                          'ignore_external_concentration_data', 0, ...
@@ -83,13 +92,45 @@ end
 % 1. Stationary fluxes
 
 v_sign = sign(v_data);
+
+% biomass reactions: flux must not be negative (negative data values are ignored)
+ind_biomass = [];
+if isfield(network, 'biomass_reactions') && ~isempty(network.biomass_reactions)
+  ind_biomass = label_names(network.biomass_reactions, network.actions);
+  if any(ind_biomass == 0)
+    warning('stm_construct_reference_state: biomass reaction(s) %s not found', strjoin(network.biomass_reactions(ind_biomass == 0), ', '));
+  end
+  ind_biomass = ind_biomass(ind_biomass > 0);
+  if any(v_data(ind_biomass) < 0)
+    warning('stm_construct_reference_state: negative flux data of biomass reaction(s) are ignored');
+    v_data(ind_biomass(v_data(ind_biomass) < 0)) = nan;
+  end
+  v_sign(ind_biomass(v_sign(ind_biomass) ~= 0)) = 1;   % NaN or +1 -> +1 (v >= 0); a zero flux in the data stays zero
+end
+
 if ~isempty(options.flux_directions_reactions)
   ind = label_names(options.flux_directions_reactions, network.actions);
   if any(ind == 0), error('Unknown reaction(s) in flux_directions_reactions'); end
+  if any(options.flux_directions_signs(:) < 0 & ismember(ind(:), ind_biomass))
+    error('stm_construct_reference_state: negative flux direction given for a biomass reaction');
+  end
   v_sign(ind) = options.flux_directions_signs;
 end
+
 v_fix = nan(nr,1);
 v_fix(v_data == 0) = 0;
+
+% reactions with flux fixed at zero
+if ~isempty(options.zero_flux_reactions)
+  ind_zero_flux = label_names(options.zero_flux_reactions, network.actions);
+  if any(ind_zero_flux == 0), error('Unknown reaction(s) in zero_flux_reactions'); end
+  if any(isfinite(v_data(ind_zero_flux)) & v_data(ind_zero_flux) ~= 0)
+    warning('stm_construct_reference_state: flux data of reaction(s) in zero_flux_reactions are ignored');
+  end
+  v_data(ind_zero_flux) = 0;
+  v_sign(ind_zero_flux) = 0;
+  v_fix(ind_zero_flux)  = 0;
+end
 
 project_options = struct('verbose', options.verbose);
 ext_sign = nan(nm,1);
@@ -111,6 +152,9 @@ if isfield(network, 'graphics_par')
 end
 ind_keep_reactions   = (1:nr)';
 ind_keep_metabolites = (1:nm)';
+if isfield(network, 'biomass_reactions')
+  biomass_reactions_input = column(network.biomass_reactions);
+end
 if options.remove_zero_fluxes
   ind_zero = find(v == 0);
   if options.verbose, fprintf('%d reactions removed because of zero fluxes\n', length(ind_zero)); end
@@ -124,6 +168,9 @@ if options.remove_zero_fluxes
   v_data   = v_data(ind_keep_reactions);
   c_data   = c_data(ind_keep_metabolites);
   ext_sign = ext_sign(ind_keep_metabolites);
+end
+if exist('biomass_reactions_input', 'var')   % field not kept by network_remove_action
+  network.biomass_reactions = biomass_reactions_input(ismember(biomass_reactions_input, network.actions));
 end
 
 % ------------------------------------------------------------

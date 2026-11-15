@@ -70,3 +70,36 @@ try
 catch err
   assert(~strcmp(err.message, 'no error for wrong v_data size'));
 end
+
+%% zero_flux_reactions: fluxes fixed at zero (the flux goes through the other branch)
+[network1, v] = stm_construct_reference_state(network, [1; nan; nan; nan; nan], c_data, keq, ...
+                  struct('zero_flux_reactions', {{'R2'}}));
+assert(~ismember('R2', network1.actions) && ~ismember('R3', network1.actions));
+assert(isequal(network1.actions, {'R1'; 'R4'; 'R5'}) && all(v > 0));
+assert(max(abs(network1.N(network1.external == 0, :) * v)) < 1e-10);
+
+%% biomass reactions (network.biomass_reactions): flux not negative; field reduced to the remaining reactions
+networkB = network;
+networkB.biomass_reactions = {'R4'; 'R5'};
+% negative data for R4 (biomass) are ignored: R4 >= 0
+[network1, v] = evalc_free_construct(networkB, [1; 0.5; nan; -0.5; nan], c_data, keq);
+i4 = find(strcmp(network1.actions, 'R4'));
+assert(isempty(i4) || v(i4) >= 0);
+assert(all(ismember(network1.biomass_reactions, network1.actions)));
+% biomass reaction with zero flux is removed from the field
+[network1, v] = stm_construct_reference_state(networkB, [1; 1; nan; 0; 0], c_data, keq);
+assert(isempty(network1.biomass_reactions));
+% a negative direction given for a biomass reaction is an error
+err_message = '';
+try
+  stm_construct_reference_state(networkB, v_data, c_data, keq, struct('flux_directions_reactions', {{'R4'}}, 'flux_directions_signs', -1));
+catch err
+  err_message = err.message;
+end
+assert(contains(err_message, 'biomass'));
+
+function [network1, v] = evalc_free_construct(network, v_data, c_data, keq)
+warning('off', 'all');
+[network1, v] = stm_construct_reference_state(network, v_data, c_data, keq);
+warning('on', 'all');
+end

@@ -186,7 +186,9 @@ switch options.concentration_method
   case 'thermo-feasible'
     tpo.c_min     = options.c_min_leeway * c_data;
     tpo.c_max     = options.c_max_leeway * c_data;
-    tpo.log_c     = c_data;
+    tpo.log_c     = log(c_data);   % natural log of the data (until 2026-11-17 wrongly c_data itself, which pulled the
+                                   % concentrations towards exp(c_data), i.e. mostly to the upper bound c_max_leeway * c_data);
+                                   % missing values (NaN) are treated by thermo_pb as log_c = 0 (1 mM)
     tpo.log_c_std = log(options.c_geom_std_error_default) * ones(size(c_data));
     tpo.c_min(isnan(tpo.c_min)) = options.c_min_generic;
     tpo.c_max(isnan(tpo.c_max)) = options.c_max_generic;

@@ -58,6 +58,14 @@ assert(max(abs(info.dG0 + RT * log(keq1))) < 1e-10);
 % measured concentrations within the allowed range (factor 2)
 assert(all(c([1 2 5]) >= 0.5 * c_data([1 2 5]) - 1e-10 & c([1 2 5]) <= 2 * c_data([1 2 5]) + 1e-10));
 
+%% thermo-feasible with feasible data: the measured concentrations are kept (until 2026-11-17, c was used as
+% log c in thermo_pb, and the concentrations were moved to the upper bound 2 * c_data)
+c_all = [10; 1; 0.5; 0.5; 0.1];                      % all concentrations measured
+keq_large = 1e3 * ones(5,1);                         % all forward driving forces clearly positive
+[~, v, c] = stm_construct_reference_state(network, v_data, c_all, keq_large, ...
+              struct('concentration_method', 'thermo-feasible', 'remove_zero_fluxes', 0));
+assert(max(abs(log(c ./ c_all))) < 1e-3);
+
 %% external concentration data ignored
 [~, ~, c] = stm_construct_reference_state(network, v_data, c_data, keq, ...
               struct('ignore_external_concentration_data', 1, 'concentration_method', 'data'));

@@ -18,7 +18,7 @@ DATA_DIR                = [stm_BASEDIR  '/../resources/models-article/Escherichi
  model_file              = [ DATA_DIR 'other/e_coli_noor_2016_plus_overflow.tsv'];
  balanced_parameter_file = [ DATA_DIR 'other/e_coli_noor_2016_plus_overflow_balanced_kinetics.tsv'];
 
- prior_file = [stm_BASEDIR  '../resources/data/data-general/mb_prior.tsv'];
+ prior_file = [stm_BASEDIR  '../resources/data/data-general/mb_prior_in-Liebermeister-2020.tsv']; % prior used in the article (the current version is mb_prior.tsv)
 
  pb_options                = parameter_balancing_options;
  pb_options.use_sbml_ids   = 0;

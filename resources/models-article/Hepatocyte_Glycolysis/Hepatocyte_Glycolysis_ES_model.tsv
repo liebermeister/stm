@@ -92,7 +92,7 @@ h_{mito}	h_{mito}	True
 h2o_{mito}	h2o_{mito}	True			
 					
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'					
-!Element	!PositionX	!PositionY			
+!Element	!Position:x	!Position:y			
 atp	0.223128	0.669819			
 adp	0.223128	0.761744			
 amp	0.150237	0.718257			

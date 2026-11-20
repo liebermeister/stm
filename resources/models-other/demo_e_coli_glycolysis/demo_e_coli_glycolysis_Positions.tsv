@@ -1,5 +1,5 @@
 !!SBtab SBtabVersion='1.1' TableID='Position' TableType='Position'
-!Element	!PositionX	!PositionY
+!Element	!Position:x	!Position:y
 2_Phospho_D_glycerate	0.307980	0.178521
 3_Phospho_D_glycerate	0.308775	0.287972
 3_Phospho_D_glyceroyl_phosphate	0.308126	0.396217

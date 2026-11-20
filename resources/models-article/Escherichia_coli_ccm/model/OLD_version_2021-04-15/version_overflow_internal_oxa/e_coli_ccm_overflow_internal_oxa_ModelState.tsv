@@ -80,7 +80,7 @@ Ext1	Ext1	Ext1		True	0.1
 Ext2	Ext2	Ext2		True	0.048477019				
 									
 !!SBtab TableID='Position' TableType='Position' TableName='Position'									
-!Element	!PositionX	!PositionY							
+!Element	!Position:x	!Position:y							
 _S__Malate	0.43848017	0.11817308							
 Acetyl_CoA	0.37855864	0.30176246							
 Fumarate	0.57536312	0.064650693							

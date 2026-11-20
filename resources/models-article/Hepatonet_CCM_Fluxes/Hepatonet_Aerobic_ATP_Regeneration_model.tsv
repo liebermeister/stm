@@ -100,7 +100,7 @@ _2PG__c_	_2PG__c_	HC00463_c	False
 Oxalosuccinate__m_	Oxalosuccinate__m_	HC01434_m	False	
 				
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'				
-!Element	!PositionX	!PositionY		
+!Element	!Position:x	!Position:y		
 H2O__c_	0.34965	0.532324		
 H2O__m_	0.38623	0.359076		
 H2O__s_	0.277106	0.522204		

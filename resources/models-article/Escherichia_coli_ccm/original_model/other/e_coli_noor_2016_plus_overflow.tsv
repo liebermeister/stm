@@ -391,7 +391,7 @@ protein molecular mass	PPC_R00345		198120	Da	R00345
 protein molecular mass	Overflow		198120	Da	Overflow	
 %						
 !!SBtab TableID='Position' TableType='Position' Document='E. coli central carbon metabolism - unbalanced kinetic data' SBtabVersion='1.2'						
-!Element	!PositionX	!PositionY				
+!Element	!Position:x	!Position:y				
 _S__Malate	0.32772	0.095058				
 Acetyl_CoA	0.359426	0.22902				
 Fumarate	0.362438	-0.001611				

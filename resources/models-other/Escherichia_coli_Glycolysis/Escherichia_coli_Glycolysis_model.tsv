@@ -40,7 +40,7 @@ CO2	CO2	C00011	True
 H2O	H2O	C00001	True	
 				
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'				
-!Element	!PositionX	!PositionY		
+!Element	!Position:x	!Position:y		
 D_Glucose	0.030783	0.884503		
 D_Glucose_6_phosphate	0.307495	0.884447		
 D_Fructose_6_phosphate	0.307572	0.785052		

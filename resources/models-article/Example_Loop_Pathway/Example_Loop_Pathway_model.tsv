@@ -19,7 +19,7 @@ S4	S4	False
 X2	X2	True			
 					
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'					
-!Element	!PositionX	!PositionY			
+!Element	!Position:x	!Position:y			
 X1	-0.594173	0.163515			
 S1	-0.239726	0.161785			
 S2	0.047815	0.318761			

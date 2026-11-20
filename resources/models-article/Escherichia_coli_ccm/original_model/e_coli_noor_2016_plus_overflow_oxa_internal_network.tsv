@@ -93,7 +93,7 @@ inhibition	C00026	_2_Oxoglutarate	R00351	CSN_R00351	metabolite	enzyme
 
 						
 !!SBtab TableID='Position' TableType='Position' Document='E. coli central carbon metabolism - unbalanced kinetic data' SBtabVersion='1.2'						
-!Element	!PositionX	!PositionY				
+!Element	!Position:x	!Position:y				
 _S__Malate	0.32772	0.095058				
 Acetyl_CoA	0.359426	0.22902				
 Fumarate	0.362438	-0.001611				

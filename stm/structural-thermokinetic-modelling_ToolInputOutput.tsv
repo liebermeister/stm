@@ -5,7 +5,7 @@
 !RequiredIn	!RequiredTable	!TableID	!File	!IsOptional	!RequiredColumns	!Comment
 Input	Reaction	Reaction	model file	False	ID, ReactionFormula, KineticRegulation	Network model (alternatively given as SBML file)
 Input	Compound	Compound	model file	False	ID, IsConstant	External metabolites: IsConstant
-Input	Position	Position	model file	True	Element, PositionX, PositionY	Network layout for graphics
+Input	Position	Position	model file	True	Element, Position:x, Position:y	Network layout for graphics
 Input	Quantity	Flux	model state file or flux data file	True	Reaction, Value	Reference fluxes
 Input	Quantity	MetaboliteConcentration	model state file	True	Compound, Value	Reference metabolite concentrations
 Input	Quantity	Parameter	model state file	True	QuantityType, Reaction, Compound, Value, Unit	Kinetic constants

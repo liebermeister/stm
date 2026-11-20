@@ -51,7 +51,7 @@ Thiamin__s_	Thiamin__s_	HC00316_s	False
 _2PG__c_	_2PG__c_	HC00463_c	False	
 				
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'				
-!Element	!PositionX	!PositionY		
+!Element	!Position:x	!Position:y		
 H2O__c_	0.34965	0.532324		
 H2O__s_	0.277106	0.522204		
 ATP__c_	0.280139	0.735579		

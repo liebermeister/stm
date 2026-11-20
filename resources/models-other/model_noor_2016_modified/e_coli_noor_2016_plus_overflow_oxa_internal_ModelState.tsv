@@ -78,7 +78,7 @@ Succinate	Succinate	Succinate	C00042	False	0.5926627
 Sedoheptulose_7_phosphate	Sedoheptulose 7-phosphate	Sedoheptulose 7-phosphate	C05382	False	0.1			
 								
 !!SBtab TableID='Position' TableType='Position' TableName='Position'								
-!Element	!PositionX	!PositionY						
+!Element	!Position:x	!Position:y						
 _S__Malate	0.32772	0.095058						
 Acetyl_CoA	0.359426	0.22902						
 Fumarate	0.362438	-0.001611						

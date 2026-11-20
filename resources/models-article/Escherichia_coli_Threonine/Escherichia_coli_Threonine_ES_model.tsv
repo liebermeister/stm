@@ -25,7 +25,7 @@ adp	ADP	C00008	True
 atp	ATP	C00002	True				
 							
 !!SBtab TableID='Position' TableType='Position' TableName='Network layout'							
-!Element	!PositionX	!PositionY					
+!Element	!Position:x	!Position:y					
 aspp	-1.109561	-0.581242					
 asa	-0.217409	-0.581242					
 hs	0.702054	-0.581242					

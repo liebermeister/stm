@@ -1,6 +1,7 @@
 !!!SBtab SBtabVersion='1.1' Document='Model'									
 									
 !!SBtab TableID='Reaction' TableType='Reaction' TableName='Reaction'									
+% Note (2026-11-21): this table has plain KEGG reaction IDs (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) also for reactions written opposite to the KEGG reaction: 11 of 28 reactions (TIM_R01015, PGK_R01512, PGM_R01518, PYK_R00200, RPI_R01056, TXT_R01641, ...). Data matched to these reactions by KEGG IDs need a conversion (kcat+ <-> kcat-, Keq -> 1/Keq, dG -> -dG). The file is kept unchanged as a legacy version; correct annotations: ["R01015","orientation-reversed"] in a column !ReactionIdentifiers:kegg.reaction (sbtab-toolkit annotate --mode orientations).
 !ID	!ReactionFormula	!Name	!NameForPlots	!Identifiers:kegg.reaction	!IsReversible	!Gene	!KineticRegulation	!KineticLaw:Name	!KineticLaw:Formula
 PTS_RPTSsy	D_Glucose + Phosphoenolpyruvate <=> Pyruvate + D_Glucose_6_phosphate	PTS_RPTSsy	pts	RPTSsy	True	PTS		Common saturable (CM)	u_R1 * ( kC_R1 * sqrt( kEQ_R1  * kM_R1_D_Glucose * kM_R1_Phosphoenolpyruvate / kM_R1_Pyruvate / kM_R1_D_Glucose_6_phosphate ) * ( D_Glucose / kM_R1_D_Glucose ) * ( Phosphoenolpyruvate / kM_R1_Phosphoenolpyruvate ) - kC_R1 / sqrt( kEQ_R1  * kM_R1_D_Glucose * kM_R1_Phosphoenolpyruvate / kM_R1_Pyruvate / kM_R1_D_Glucose_6_phosphate ) * ( Pyruvate / kM_R1_Pyruvate ) * ( D_Glucose_6_phosphate / kM_R1_D_Glucose_6_phosphate ) ) / ( ( 1 + D_Glucose / kM_R1_D_Glucose ) * ( 1 + Phosphoenolpyruvate / kM_R1_Phosphoenolpyruvate ) + ( 1 + Pyruvate / kM_R1_Pyruvate ) * ( 1 + D_Glucose_6_phosphate / kM_R1_D_Glucose_6_phosphate ) - 1 )
 PGI_R02740	D_Glucose_6_phosphate <=> D_Fructose_6_phosphate	PGI_R02740	pgi	R02740	True	PGI		Common saturable (CM)	u_R2 * ( kC_R2 * sqrt( kEQ_R2  * kM_R2_D_Glucose_6_phosphate / kM_R2_D_Fructose_6_phosphate ) * ( D_Glucose_6_phosphate / kM_R2_D_Glucose_6_phosphate ) - kC_R2 / sqrt( kEQ_R2  * kM_R2_D_Glucose_6_phosphate / kM_R2_D_Fructose_6_phosphate ) * ( D_Fructose_6_phosphate / kM_R2_D_Fructose_6_phosphate ) ) / ( ( 1 + D_Glucose_6_phosphate / kM_R2_D_Glucose_6_phosphate ) + ( 1 + D_Fructose_6_phosphate / kM_R2_D_Fructose_6_phosphate ) - 1 )
@@ -156,6 +157,7 @@ Overflow	0.37983356	0.26606452
 OxAConsumption	0.35586603	0.17973026							
 									
 !!SBtab TableID='Parameter' TableType='Quantity' TableName='Parameter' StandardConcentration='1mM'									
+% Note (2026-11-21): in this table, 94 of 245 rows refer to model reactions (column !Reaction) that are written opposite to their KEGG reaction, but have a plain KEGG ID in !Reaction:Identifiers:kegg.reaction (meaning: the orientation of the KEGG reaction, SBtab 1.1/1.2) instead of ["R01015","orientation-reversed"] (ACN_R01900, CSN_R00351, FUM_R01082, PGK_R01512, PGM_R01518, PYK_R00200, ...). The values refer to the model reactions. The file is kept unchanged as a legacy version.
 !QuantityType	!Reaction	!Compound	!Mode	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound			
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy				
 equilibrium constant	PGI_R02740		NaN	dimensionless	R02740				

@@ -1,7 +1,7 @@
 !!!SBtab SBtabVersion='1.1' Document='Model'				
 				
 !!SBtab TableID='Reaction' TableType='Reaction' TableName='Reaction'				
-!ID	!ReactionFormula	!Name	!Identifiers:kegg.reaction	!IsReversible
+!ID	!ReactionFormula	!Name	!ReactionIdentifiers:kegg.reaction	!IsReversible
 PTS	D_Glucose + Phosphoenolpyruvate <=> D_Glucose_6_phosphate + Pyruvate	PTS	R00299	True
 PGI	D_Glucose_6_phosphate <=> D_Fructose_6_phosphate	PGI	R00771	True
 PFK	D_Fructose_6_phosphate + ATP <=> D_Fructose_1_6_bisphosphate + ADP	PFK	R00756	True

@@ -1,4 +1,5 @@
-!!SBtab SBtabVersion='1.1' TableID='PriorTable' TableType='QuantityInfo' TableName='Parameter prior' StandardConcentration='1M' Date='2018-04-06'
+!!SBtab SBtabVersion='1.1' TableID='PriorTable' TableType='QuantityInfo' TableName='Parameter prior' StandardConcentration='1M' Date='2018-04-06' Version='2021-07'
+% Prior table of model balancing from 2021-07-02 (commit bc632c7b) with the changes of 2026-11-13 (1 M) and 2026-11-17 (KM product min); default until 2026-11-22.
 !QuantityType	!Unit	!BiologicalElement	!MathematicalType	!PriorMedian	!PriorStd	!PriorGeometricStd	!LowerBound	!UpperBound	!DataStd	!DataGeometricStd	!Symbol	!PhysicalType	!Dependence	!UseAsPriorInformation	!SBMLElement	!Abbreviation	!MatrixInfo
 standard chemical potential	kJ/mol	Species	Additive	0	500		-500	500	10		mu0	Thermodynamic	Basic	1	Global parameter	scp	[I_species, 0, 0, 0, 0, 0, 0, 0]
 catalytic rate constant geometric mean	1/s	Reaction	Multiplicative	200		50	1e-7	10000	10	1.5	KV	Kinetic	Basic	1	Local parameter	kcrg	[0, I_reaction, 0, 0, 0, 0, 0, 0]

@@ -89,8 +89,8 @@ zeta(v<0) = 1 ./ zeta(v<0);                % invert to obtain the actual flux di
 
 % Compute Delta G (only for sanity checks)
 
-RT = 2.4790; % RT in kJ/mol at standard temperature 298.15 Kelvin 
-delta_G = - RT * log(zeta);
+RT_value = RT();   % RT in kJ/mol (mnt RT: user setting RT_setting, default R * 298.15 K; before 2026-11-23: fixed value 2.4790)
+delta_G = - RT_value * log(zeta);
 
 % -- calculation of theta:
 

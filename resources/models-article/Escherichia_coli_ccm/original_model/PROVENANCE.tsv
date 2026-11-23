@@ -1,0 +1,8 @@
+!!!SBtab Document='Provenance' SBtabVersion='1.1'
+!!SBtab TableID='Provenance' TableType='Provenance' TableName='Provenance of the files in this folder' Convention='sbtab-toolkit provenance'
+!File	!Kind	!MadeBy	!Inputs	!Source	!Date	!Comment
+e_coli_noor_2016_kinetic_data_modified.tsv	manual		[enzyme-cost-minimization]/resources/models/escherichia-coli_noor_2016/original_version/escherichia-coli_noor_2016_data.tsv	unbalanced data of Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167, modified (PTS glucose KM 0.02 mM from the kinetic E. coli model of Millard et al.; aconitase kcat values, source not documented)	2026-11-22	legacy file, values unchanged; notes on reaction orientation and misplaced kcat values in lines 2-3; see README.md
+e_coli_noor_2016_state_data_modified.tsv; e_coli_noor_2016_plus_overflow_oxa_internal.tsv; e_coli_ccm_Position.tsv	manual			model of Noor E, Flamholz A, Bar-Even A, Davidi D, Milo R, Liebermeister W (2016) PLoS Comput Biol 12:e1005167, extended (overflow reactions, oxaloacetate internal)		see README.md
+e_coli_noor_2016_plus_overflow_oxa_internal_network.tsv; e_coli_noor_2016_plus_overflow_oxa_internal_Parameter.tsv; e_coli_noor_2016_plus_overflow_oxa_internal_balanced_kinetics*.tsv; e_coli_balanced_parameters_fig_*.eps	archived			STM article (parameter balancing of the modified data)		results made for the STM article; the generating script is not documented
+other/*	archived					earlier model versions and balancing results (see other/NOTE_keq_error.md)
+README*	manual					documentation

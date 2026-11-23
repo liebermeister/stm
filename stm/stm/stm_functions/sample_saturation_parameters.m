@@ -55,7 +55,7 @@ end
 if sum(sum(isfinite([stm_constraints.beta_M_fix(:),...
                  stm_constraints.beta_A_fix(:),...
                  stm_constraints.beta_I_fix(:)]))),
-  display('Inserting given alpha values');
+  if stm_options.verbose, display('Inserting given alpha values'); end
   alpha_M(isfinite(stm_constraints.beta_M_fix)) = 1 - stm_constraints.beta_M_fix(isfinite(stm_constraints.beta_M_fix));
   alpha_A(isfinite(stm_constraints.beta_A_fix)) = 1 - stm_constraints.beta_A_fix(isfinite(stm_constraints.beta_A_fix));
   alpha_I(isfinite(stm_constraints.beta_I_fix)) = 1 - stm_constraints.beta_I_fix(isfinite(stm_constraints.beta_I_fix));

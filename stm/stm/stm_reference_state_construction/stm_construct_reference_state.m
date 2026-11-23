@@ -27,6 +27,9 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %     .v_std                      standard deviations of the flux data (default []: none)
 %     .flux_directions_reactions  reaction ids with predefined flux directions (default {})
 %     .flux_directions_signs      their signs (+1 or -1)
+%     .respect_irreversibility    1: irreversible reactions (network.reversible == 0) get flux direction +1,
+%                                 unless flux_directions_* says otherwise (default 0: network.reversible is
+%                                 ignored, as before 2026-11-22)
 %     .zero_flux_reactions        reaction ids whose flux is fixed at zero (default {}; e.g. uptake reactions
 %                                 of carbon sources not available in a growth condition)
 %     .metabolites_produced       ids of external metabolites with production rate >= 0 (default {})
@@ -67,6 +70,7 @@ eval(default('options','struct', 'keq', '[]'));
 
 options_default = struct('concentration_method', 'median', 'v_std', [], ...
                          'flux_directions_reactions', {{}}, 'flux_directions_signs', [], ...
+                         'respect_irreversibility', 0, ...
                          'zero_flux_reactions', {{}}, ...
                          'metabolites_produced', {{}}, 'metabolites_consumed', {{}}, ...
                          'remove_zero_fluxes', 1, 'remove_unused_metabolites', 0, ...
@@ -106,6 +110,11 @@ if isfield(network, 'biomass_reactions') && ~isempty(network.biomass_reactions)
     v_data(ind_biomass(v_data(ind_biomass) < 0)) = nan;
   end
   v_sign(ind_biomass(v_sign(ind_biomass) ~= 0)) = 1;   % NaN or +1 -> +1 (v >= 0); a zero flux in the data stays zero
+end
+
+if options.respect_irreversibility && isfield(network, 'reversible') && numel(network.reversible) == nr
+  is_irrev = (network.reversible(:) == 0) & isnan(v_sign(:));
+  v_sign(is_irrev) = 1;
 end
 
 if ~isempty(options.flux_directions_reactions)

@@ -1,6 +1,6 @@
-function [C_cons, V_cons, C_rand, V_rand] = stm_sample_similar_states(network, c, v, n_samples, c_geom_std, v_geom_std, keq)
+function [C_cons, V_cons, C_rand, V_rand] = stm_sample_similar_states(network, c, v, n_samples, c_geom_std, v_geom_std, keq, latent)
 
-% [C_cons, V_cons, C_rand, V_rand] = stm_sample_similar_states(network, c, v, n_samples, c_geom_std, v_geom_std, keq)
+% [C_cons, V_cons, C_rand, V_rand] = stm_sample_similar_states(network, c, v, n_samples, c_geom_std, v_geom_std, keq, latent)
 %
 % Sample metabolic states (metabolite concentration vectors c and flux vectors v) resembling a predefined state
 % o The matrices C_rand and V_rand contain states obtained by a simple log-normal sampling (of individual vector elements)
@@ -15,6 +15,10 @@ function [C_cons, V_cons, C_rand, V_rand] = stm_sample_similar_states(network, c
 %   n_samples   (default 1  ) number of samples
 %   c_geom_std  (default 1.5) geometric standard deviation (>1) for concentrations (variation around c)
 %   v_geom_std  (default 1.5) geometric standard deviation (>1) for fluxes (variation around v)
+%   latent      (optional, since 2026-11-22) struct with fields z_c (nm x n_samples) and z_v (nr x n_samples):
+%               standard normal numbers to be used instead of randn, so that the tentative states are
+%               C_rand = diag(c) * c_geom_std.^z_c, V_rand = diag(v) * v_geom_std.^z_v (e.g. for MCMC sampling
+%               in the latent variables; the correction step is the same)
 %
 % Output
 %   C_rand, V_rand "naive" samples, just applying random scaling factors
@@ -43,8 +47,14 @@ if ~exist('keq', 'var'),  error('Please provide the equilibrium constants (argum
 % ----------------
 % Variables with independent (log-normal) random scaling
 
-C_rand = diag(c) * exp(log(c_geom_std) * randn(length(c),n_samples));
-V_rand = diag(v) * exp(log(v_geom_std) * randn(length(v),n_samples));
+if exist('latent', 'var') && ~isempty(latent)
+  z_c = latent.z_c; z_v = latent.z_v;
+else
+  z_c = randn(length(c),n_samples);
+  z_v = randn(length(v),n_samples);
+end
+C_rand = diag(c) * exp(log(c_geom_std) * z_c);
+V_rand = diag(v) * exp(log(v_geom_std) * z_v);
 
 
 % ----------------

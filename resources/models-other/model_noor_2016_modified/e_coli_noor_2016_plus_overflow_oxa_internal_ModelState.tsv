@@ -456,7 +456,7 @@ molecular mass		_2_Phospho_D_glycerate	186	Da		C00631
 molecular mass		Succinate	118	Da		C00042		
 molecular mass		Sedoheptulose_7_phosphate	290	Da		C05382		
 								
-!!SBtab TableID='MetaboliteConcentration' TableType='Quantity' TableName='Metabolite concentration'								
+!!SBtab TableID='MetaboliteConcentration' TableType='Quantity' TableName='Metabolite concentration' Unit='mM'								
 !QuantityType	!Metabolite	!Value						
 concentration	_S__Malate	1.4901002						
 concentration	Acetyl_CoA	0.31436492						
@@ -499,7 +499,7 @@ concentration	_2_Phospho_D_glycerate	0.080216782
 concentration	Succinate	0.5926627						
 concentration	Sedoheptulose_7_phosphate	0.1						
 								
-!!SBtab TableID='Flux' TableType='Quantity' TableName='Flux'								
+!!SBtab TableID='Flux' TableType='Quantity' TableName='Flux' Unit='mM/s'								
 !QuantityType	!Reaction	!Value						
 rate of reaction	PTS_RPTSsy	0.41394124						
 rate of reaction	PGI_R02740	0.28185636						

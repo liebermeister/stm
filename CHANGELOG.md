@@ -4,6 +4,7 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## Not released yet
 
+- Units (2026-11-28): bug fix in `resources/models-article/Escherichia_coli_ccm/scripts/e_coli_ccm_STM_make_model.m`: `thermo_pb_options.log_c` was set to the concentrations instead of their logarithms (`log(c_data)`); model files `e_coli_ccm_SKM_ModelState.tsv` and `e_coli_noor_2016_plus_overflow_oxa_internal_ModelState.tsv`: units declared (`Unit='mM'`, `'mM/s'`, `'kJ/mol'`; values unchanged), `StandardConcentration='mM'` written as `'1mM'`
 - `stm_explicit_sample_elasticities_ms` (2026-11-23): RT from `RT()` (Metabolic Network Toolbox: user setting `RT_setting`, default R * 298.15 K) instead of the fixed value 2.4790 (only used for the Delta G sanity check)
 - `stm_sample_similar_states` (2026-11-22): optional 8th argument `latent` (struct with fields `z_c`, `z_v`): standard normal numbers used instead of `randn` for the tentative states (for MCMC sampling in IMF); without it, unchanged. `sample_saturation_parameters`: the message "Inserting given alpha values" only with `verbose`
 - `stm_construct_reference_state` (2026-11-22): new option `respect_irreversibility` (default 0: unchanged). With 1, irreversible reactions (`network.reversible == 0`) get the flux direction +1 in the flux projection, unless `flux_directions_reactions`/`flux_directions_signs` say otherwise (used by `imf_make_reference_state` of IMF; before, a model with irreversible reactions could get backward fluxes in them)

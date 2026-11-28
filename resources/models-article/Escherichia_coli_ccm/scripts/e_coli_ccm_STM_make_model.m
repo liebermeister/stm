@@ -72,7 +72,7 @@ mydir           = [stm_BASEDIR  '/../resources/models-article/Escherichia_coli_c
 
  thermo_pb_options.c_min     = 0.5 * c_data;
  thermo_pb_options.c_max     = 2   * c_data;
- thermo_pb_options.log_c     = c_data;
+ thermo_pb_options.log_c     = log(c_data);   % natural log of the concentrations in mM (before 2026-11-28: c_data, a bug)
  thermo_pb_options.log_c_std = log(1.5) * ones(size(c_data));
 
  thermo_pb_options.c_min(isnan(thermo_pb_options.c_min)) = 0.000001;

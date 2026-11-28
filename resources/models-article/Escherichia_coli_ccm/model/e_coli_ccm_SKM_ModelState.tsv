@@ -155,7 +155,7 @@ PPC_R00345	0.2440294	0.2751116
 Overflow	0.37983356	0.26606452							
 OxAConsumption	0.35586603	0.17973026							
 									
-!!SBtab TableID='Parameter' TableType='Quantity' TableName='Parameter' StandardConcentration='mM'									
+!!SBtab TableID='Parameter' TableType='Quantity' TableName='Parameter' StandardConcentration='1mM'									
 !QuantityType	!Reaction	!Compound	!Mode	!Unit	!Reaction:Identifiers:kegg.reaction	!Compound:Identifiers:kegg.compound			
 equilibrium constant	PTS_RPTSsy		57262184	dimensionless	RPTSsy				
 equilibrium constant	PGI_R02740		0.39119108	dimensionless	R02740				
@@ -469,7 +469,7 @@ molecular mass		Sedoheptulose_7_phosphate	290	Da		C05382
 molecular mass		Ext1	0	Da					
 molecular mass		Ext2	0	Da					
 									
-!!SBtab TableID='MetaboliteConcentration' TableType='Quantity' TableName='Metabolite concentration'									
+!!SBtab TableID='MetaboliteConcentration' TableType='Quantity' TableName='Metabolite concentration' Unit='mM'									
 !QuantityType	!Metabolite	!Value							
 concentration	_S__Malate	3.3706848							
 concentration	Acetyl_CoA	1.212							
@@ -514,7 +514,7 @@ concentration	Sedoheptulose_7_phosphate	1
 concentration	Ext1	0.99088328							
 concentration	Ext2	0.99847688							
 									
-!!SBtab TableID='Flux' TableType='Quantity' TableName='Metabolic flux'									
+!!SBtab TableID='Flux' TableType='Quantity' TableName='Metabolic flux' Unit='mM/s'									
 !QuantityType	!Reaction	!Value							
 rate of reaction	PTS_RPTSsy	0.41394124							
 rate of reaction	PGI_R02740	0.28185636							
@@ -548,7 +548,7 @@ rate of reaction	PPC_R00345	-0.1
 rate of reaction	Overflow	0.57278441							
 rate of reaction	OxAConsumption	0.1							
 									
-!!SBtab TableID='ReactionGibbsFreeEnergy' TableType='Quantity' TableName='Reaction Gibbs free Energy' StandardConcentration='1mM'									
+!!SBtab TableID='ReactionGibbsFreeEnergy' TableType='Quantity' TableName='Reaction Gibbs free Energy' Unit='kJ/mol' StandardConcentration='1mM'									
 !QuantityType	!Reaction	!Value							
 Gibbs free energy of reaction	PTS_RPTSsy	-48.063707							
 Gibbs free energy of reaction	PGI_R02740	-0.24790896							

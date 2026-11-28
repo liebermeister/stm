@@ -4,6 +4,7 @@ Version numbers have the form MAJOR.MINOR.PATCH. MAJOR changes when existing cal
 
 ## Not released yet
 
+- Network layout of the E. coli CCM model (`resources/models-article/Escherichia_coli_ccm`, 2026-11-28): adjusted as in the IMF models (TCA cycle as an equally spaced circle, pentose phosphate pathway on a symmetric arc, linear pathways equally spaced, side elements moved for readable labels); model files (.tsv, .mat) and the layout source `original_model/e_coli_ccm_Position.tsv`. Network figures change accordingly
 - Units (2026-11-28): bug fix in `resources/models-article/Escherichia_coli_ccm/scripts/e_coli_ccm_STM_make_model.m`: `thermo_pb_options.log_c` was set to the concentrations instead of their logarithms (`log(c_data)`); model files `e_coli_ccm_SKM_ModelState.tsv` and `e_coli_noor_2016_plus_overflow_oxa_internal_ModelState.tsv`: units declared (`Unit='mM'`, `'mM/s'`, `'kJ/mol'`; values unchanged), `StandardConcentration='mM'` written as `'1mM'`
 - `stm_explicit_sample_elasticities_ms` (2026-11-23): RT from `RT()` (Metabolic Network Toolbox: user setting `RT_setting`, default R * 298.15 K) instead of the fixed value 2.4790 (only used for the Delta G sanity check)
 - `stm_sample_similar_states` (2026-11-22): optional 8th argument `latent` (struct with fields `z_c`, `z_v`): standard normal numbers used instead of `randn` for the tentative states (for MCMC sampling in IMF); without it, unchanged. `sample_saturation_parameters`: the message "Inserting given alpha values" only with `verbose`

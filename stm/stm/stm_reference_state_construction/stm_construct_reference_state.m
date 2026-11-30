@@ -32,6 +32,12 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %                                 ignored, as before 2026-11-22)
 %     .zero_flux_reactions        reaction ids whose flux is fixed at zero (default {}; e.g. uptake reactions
 %                                 of carbon sources not available in a growth condition)
+%     .cycle_pairs                pairs of reactions that form a cycle (n x 2 cell array of reaction ids; default {};
+%                                 since 2026-11-30), e.g. {'PFK','FBP'; 'PYK','PPS'}: in each pair, at least one of
+%                                 the two fluxes is zero. The choice is made for each pair separately by the flux
+%                                 projection (project_fluxes, MNT, option cycle_pairs: projections with one or the
+%                                 other flux set to zero, the better fit to the data is chosen). Pairs with a
+%                                 reaction that is not in the network are ignored (warning).
 %     .metabolites_produced       ids of external metabolites with production rate >= 0 (default {})
 %     .metabolites_consumed       ids of external metabolites with production rate <= 0 (default {})
 %     .remove_zero_fluxes         (default 1) remove reactions with zero flux
@@ -74,7 +80,7 @@ eval(default('options','struct', 'keq', '[]'));
 options_default = struct('concentration_method', 'median', 'v_std', [], ...
                          'flux_directions_reactions', {{}}, 'flux_directions_signs', [], ...
                          'respect_irreversibility', 0, ...
-                         'zero_flux_reactions', {{}}, ...
+                         'zero_flux_reactions', {{}}, 'cycle_pairs', {{}}, ...
                          'metabolites_produced', {{}}, 'metabolites_consumed', {{}}, ...
                          'remove_zero_fluxes', 1, 'remove_unused_metabolites', 0, ...
                          'ignore_external_concentration_data', 0, 'project_options', struct, ...
@@ -150,6 +156,18 @@ if ~isempty(options.metabolites_produced) || ~isempty(options.metabolites_consum
   ext_sign(nonzeros(label_names(options.metabolites_produced, network.metabolites))) = 1;
   ext_sign(nonzeros(label_names(options.metabolites_consumed, network.metabolites))) = -1;
   project_options.ext_sign = ext_sign(network.external == 1);
+end
+
+% cycle pairs: in each pair, at least one flux is zero (since 2026-11-30)
+if ~isempty(options.cycle_pairs)
+  if size(options.cycle_pairs, 2) ~= 2, error('cycle_pairs must be an n x 2 cell array of reaction ids'); end
+  ind_pairs = reshape(label_names(options.cycle_pairs(:), network.actions), [], 2);
+  missing = any(ind_pairs == 0, 2);
+  if any(missing)
+    warning('stm_construct_reference_state: cycle pairs with reactions not in the network are ignored: %s', ...
+            strjoin(strcat(options.cycle_pairs(missing,1), '/', options.cycle_pairs(missing,2))', ', '));
+  end
+  project_options.cycle_pairs = ind_pairs(~missing, :);
 end
 
 v = project_fluxes(network.N, find(network.external), v_data, options.v_std, v_sign, project_options, v_fix);

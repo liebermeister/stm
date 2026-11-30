@@ -37,6 +37,9 @@ function [network, v, c, keq, info] = stm_construct_reference_state(network, v_d
 %     .remove_zero_fluxes         (default 1) remove reactions with zero flux
 %     .remove_unused_metabolites  (default 0) also remove metabolites that no longer occur in any reaction
 %     .ignore_external_concentration_data  (default 0) do not use concentration data of external metabolites
+%     .project_options            (default struct) further options for the flux projection (project_fluxes, MNT),
+%                                 e.g. struct('unknown_flux_zero_tolerance', 0) to keep small fluxes of reactions
+%                                 without data (e.g. biosynthesis fluxes in large networks; since 2026-11-30)
 %     options for 'thermo-feasible' (allowed concentration ranges and driving forces):
 %     .c_min_leeway (0.5), .c_max_leeway (2)   c_min = c_min_leeway * c_data, c_max = c_max_leeway * c_data
 %     .c_min_generic (1e-6), .c_max_generic (10)  bounds for metabolites without data
@@ -74,7 +77,7 @@ options_default = struct('concentration_method', 'median', 'v_std', [], ...
                          'zero_flux_reactions', {{}}, ...
                          'metabolites_produced', {{}}, 'metabolites_consumed', {{}}, ...
                          'remove_zero_fluxes', 1, 'remove_unused_metabolites', 0, ...
-                         'ignore_external_concentration_data', 0, ...
+                         'ignore_external_concentration_data', 0, 'project_options', struct, ...
                          'c_min_leeway', 0.5, 'c_max_leeway', 2, 'c_min_generic', 1e-6, 'c_max_generic', 10, ...
                          'c_geom_std_error_default', 1.5, 'theta_threshold_generic', 0.2, ...
                          'theta_threshold_generic_max', 20, 'verbose', 0);
@@ -141,7 +144,7 @@ if ~isempty(options.zero_flux_reactions)
   v_fix(ind_zero_flux)  = 0;
 end
 
-project_options = struct('verbose', options.verbose);
+project_options = join_struct(struct('verbose', options.verbose), options.project_options);
 ext_sign = nan(nm,1);
 if ~isempty(options.metabolites_produced) || ~isempty(options.metabolites_consumed)
   ext_sign(nonzeros(label_names(options.metabolites_produced, network.metabolites))) = 1;
